@@ -28,72 +28,72 @@ History of java - Introduction
   implementation          - openJDK
   Main Principle          - Write Once, Run Anywhere (WORA)
   Release cycle           - Every 6 months. 
-JAVA DAILE USEFUL COMMANDS
-=============================
-1. JAVA version and Path 
-  -> java --version                 - Displays the installed java version (JDK, JVM version) 
-  -> javac --version                - Displays the installed java compiler version
-  -> where.exe java                 - shows the path of java executable "java.exe" file in computer
-  -> where.exe javac                - shows the path of java compiler "javac.exe" fild in computer
-  -> echo %JAVA_HOME%               - shows the path configured in computer environmental variables.
-2. JAVA Compilation and Execution
-  -> javac Main.java                - Compile java file
-  -> java Main                      - Run compiled java class
-  -> java Main.java                 - Directly compile and run (java 11+)
-  -> javac Main.java Hello.java     - Compiler more files.
-  -> javac -d out Main.java         - compile into a output directory
-  -> java -cp out Main              - Run using class path 
-  -> java Main hello 123            - Run with arguments
-3. Bytecode and class file inspection (javap - java class file disassembler , informally java profiler)
-  -> javap Main                     - Display clas info.
-  -> javap -v Main                  - Display detailed class structure
-  -> javap -c Main                  - Display bytecode
-  -> javap -p Main                  - Display private members
-  -> javap -s Main                  - Display method descriptors(s -signature, like for int ->I(bytecode))
-  -> Format-Hex .\Main.clas         - to inspect ras class file bytes(PowerShell);
-  - example combined
-    -> javap -v -c Main 
-4. JAR COMMANDS (Java Archive)
-  -> A jar file is a package that bundles compiled java ".class" files and other resources into a single file.
-  .1 create jar file
-    -> jar --create --file app.jar --main.class Main Main.class Calculator.class .
-        - jar                       - runs the jar tool
-        --create                    - creates a new jar file
-        --file app.jar              - Names the output file
-        --main.class Main           - specifies teh starting class
-        Main.class                  - includes Main class
-        Calculator.class            - includes Calculator.class 
-        .                           - "." it is optional it means it includes every thing inside that directory.
-    2. Run the executable file 
-      -> java jar app.jar
+1. JAVA DAILE USEFUL COMMANDS
+====================================================================
+  1. JAVA version and Path 
+    -> java --version                 - Displays the installed java version (JDK, JVM version) 
+    -> javac --version                - Displays the installed java compiler version
+    -> where.exe java                 - shows the path of java executable "java.exe" file in computer
+    -> where.exe javac                - shows the path of java compiler "javac.exe" fild in computer
+    -> echo %JAVA_HOME%               - shows the path configured in computer environmental variables.
+  2. JAVA Compilation and Execution
+    -> javac Main.java                - Compile java file
+    -> java Main                      - Run compiled java class
+    -> java Main.java                 - Directly compile and run (java 11+)
+    -> javac Main.java Hello.java     - Compiler more files.
+    -> javac -d out Main.java         - compile into a output directory
+    -> java -cp out Main              - Run using class path 
+    -> java Main hello 123            - Run with arguments
+  3. Bytecode and class file inspection (javap - java class file disassembler , informally java profiler)
+    -> javap Main                     - Display clas info.
+    -> javap -v Main                  - Display detailed class structure
+    -> javap -c Main                  - Display bytecode
+    -> javap -p Main                  - Display private members
+    -> javap -s Main                  - Display method descriptors(s -signature, like for int ->I(bytecode))
+    -> Format-Hex .\Main.clas         - to inspect ras class file bytes(PowerShell);
+    - example combined
+      -> javap -v -c Main 
+  4. JAR COMMANDS (Java Archive)
+    -> A jar file is a package that bundles compiled java ".class" files and other resources into a single file.
+    .1 create jar file
+      -> jar --create --file app.jar --main.class Main Main.class Calculator.class .
+          - jar                       - runs the jar tool
+          --create                    - creates a new jar file
+          --file app.jar              - Names the output file
+          --main.class Main           - specifies teh starting class
+          Main.class                  - includes Main class
+          Calculator.class            - includes Calculator.class 
+          .                           - "." it is optional it means it includes every thing inside that directory.
+      2. Run the executable file 
+        -> java jar app.jar
 
-    3. List JAR contents
-      -> jar -tf app.jar
-                         - -t       - list table of contents
-                         - -f       - Specify the archive file.
-    4. EXtract JAR contents
-      -> jar -xf app.jar
-                         - -x       - Extract ( we will get the .class form the .jar file)
-                         - -f       - Specify the archieve file.
-    5. 
-  5. JShell(Java Shell)
-    1. It is an interactive tool used to execute Java code directly, Introduced in "Java 9"
-    2. No need to create ".java" file or write the "main()" method.
-    3. Mainly used for "Testing" and "experimenting" with small code snippets
-    ->Enter into java shell type interminal-> JShell
-    -> to get all available commands -> "/help"
-    exampels:
-        jshell> 2+4        jshell> int a = 10;                   jshell>void sayHi(){
-        $6                 jshell> int b = 9;                      ....> System.out.println("hello");}
-                           jshell> System.out.print(a+b);        jshell>sayHi();
-  6. JAVA DEBUGGING and MONITORING
-    -> jpx -l                       - list running java processes
-    -> jstack PID                   - Display thread dump
-    -> jcmd PID GC.heap_info        - Display heap information
-    -> jcmd PID help                - Display JVM diagnostic commands
-    -> jstart -gc PID               - Monitor garbage collection
-WORKING OF JAVA -JDK, JRE and JVM
-==================================
+      3. List JAR contents
+        -> jar -tf app.jar
+                           - -t       - list table of contents
+                           - -f       - Specify the archive file.
+      4. EXtract JAR contents
+        -> jar -xf app.jar
+                           - -x       - Extract ( we will get the .class form the .jar file)
+                           - -f       - Specify the archieve file.
+      5. 
+    5. JShell(Java Shell)
+      1. It is an interactive tool used to execute Java code directly, Introduced in "Java 9"
+      2. No need to create ".java" file or write the "main()" method.
+      3. Mainly used for "Testing" and "experimenting" with small code snippets
+      ->Enter into java shell type interminal-> JShell
+      -> to get all available commands -> "/help"
+      exampels:
+          jshell> 2+4        jshell> int a = 10;                   jshell>void sayHi(){
+          $6                 jshell> int b = 9;                      ....> System.out.println("hello");}
+                             jshell> System.out.print(a+b);        jshell>sayHi();
+    6. JAVA DEBUGGING and MONITORING
+      -> jpx -l                       - list running java processes
+      -> jstack PID                   - Display thread dump
+      -> jcmd PID GC.heap_info        - Display heap information
+      -> jcmd PID help                - Display JVM diagnostic commands
+      -> jstart -gc PID               - Monitor garbage collection
+2. WORKING OF JAVA -JDK, JRE and JVM
+====================================================================
   -> when we write a java code, the computer cannot directly understnad the java code.
   -> so, java follows a process to convert our code into a format that the JVM can understand and execute.
   Process 
@@ -138,3 +138,68 @@ WORKING OF JAVA -JDK, JRE and JVM
     - JDK = Development tools  +  Runtime components
         -> Development tools (javac, jar, jshell, javap,javadoc, jdb)
         -> Runtime components (JVM, Java class libraries, Supporting Runtime Files.)
+3. Object(instance) and Class
+====================================================================
+  class Student{
+    String name;
+    int age;
+    static clg = "VIT-AP";
+  }
+  public class Main{
+    public static void main(Strign [] abc){
+      Student s1 = new Student();
+      Student s2 = new Student();
+      s1.name = "ganesh";
+      s2.name = "gopi";
+      s1.clg; // VIT-AP
+      s2.clg; // VIT-AP
+    }
+  }
+  -> "Student" is a class. it is lika a BLUEPRINT for createing Students.
+  -> Object:
+    -> Student - Class (blueprint),
+    -> s1 -> Reference variable.
+    -> S2 -> Reference variable.
+    -> new Student() -> Creates ans object(instance).
+  -> instance variables(name,age)
+    -> these variables belong to individual objects of the class.
+  IMP:
+    -> JVM loads class only onece.
+    -> and then it will created objects of it as needed.
+  ------------------------------------------------------------------
+  Instance variables             | static variables
+  ------------------------------------------------------------------
+  ->Belong to objects.           | Bleong to the class
+  ->Each object gets its own copy| Shared by all objects.
+  ->Delcared without static      | Delcared with "static"
+  ------------------------------------------------------------------
+4. Encapsulation
+====================================================================
+  Binding variables and methods inside a class + restricting direct access to variables using "private" access modifire
+  providing controlled access through the public "getter" and "setter" methods.
+5. Inheritance  & polymorphism.
+====================================================================
+  Inheritance means one class can acquire(use) the properties and methods of another class.
+    class A{
+      A(){
+        System.out.print("Constructor A");
+      }
+    }
+    class B{
+      B(){
+        super();// defaultly exists.
+        System.out.print("Constructor B");
+      }
+      B(int n){
+        this();// Calls above B() constructor.
+        System.out.print("Constructor B");
+      }
+    }
+  . extends -> inherits a class        
+  . super() -> Calls parent constructor
+  . this()  -> Calls the same class constructor.
+
+  Polymorphism means one method or object can take multiple forms and perform different behaviors.
+
+  . Overriding-> Same method signature in parent and child.
+  . OverLoading-> Same method name with different signature.
