@@ -179,7 +179,9 @@ History of java - Introduction
   providing controlled access through the public "getter" and "setter" methods.
 5. Inheritance  & polymorphism.
 ====================================================================
-  Inheritance means one class can acquire(use) the properties and methods of another class.
+  Inheritance
+  ---------------------------------------
+  - Inheritance means one class can acquire(use) the properties and methods of another class.
     class A{
       A(){
         System.out.print("Constructor A");
@@ -197,9 +199,112 @@ History of java - Introduction
     }
   . extends -> inherits a class        
   . super() -> Calls parent constructor
-  . this()  -> Calls the same class constructor.
+  . this()  -> Calls the same class constructor.  
+  Polymorphism -poly(many),morphism(behaviors)
+  --------------------------------------------
+  -Polymorphism means one method or object can take multiple forms and perform different behaviors.
+  class Animal{
+    public void sound(){
+      System.out.println("Animal sounds");
+    }
+  }
+  class Dog extends Animal{
+    public void sound(){
+      System.out.println("Dog barks");
+    }
+  }
+  class Cat extends Animal{
+    public void sound(){
+      System.out.println("Cat meows");
+    }
+  }
+  class Main{
+    public static void main(String [] abc){
+      Animal a;
 
-  Polymorphism means one method or object can take multiple forms and perform different behaviors.
+      a = new Dog();
+      a.sound();              // in run time it decides to run Dog class's sound();
 
-  . Overriding-> Same method signature in parent and child.
-  . OverLoading-> Same method name with different signature.
+
+      a = new Cat();            // for reference a we are changing the address like replacing addres of "object Dog()" with new address of "object Cat()".
+      a.sound();              // in run time it decides to rung Cat class's sound();
+
+    }
+  }
+  -> "sound()" and "a-instance" taking more forms.
+  . (compiletime polymorphism)OverLoading-> Same method name with different signature, which method to be execute decided at compile time.
+  . (Runtime polymorphism) Overriding-> Same method signature in parent and child, 
+                                        decided at run time because same signature is there for parent and child, child method will be executed according to "Dynamic method Dispatch"
+    -> Dynamic method Dispatch
+      - here "Animal" is a Reference for the class" Dog and Cat", so we can create objects for Dog and Cat by refering "Animal".
+      - creating the objects for "Childs" by refering the "parent" is called the "Dynamic method Dispatch"
+6. Packages && Access Modifiers.
+====================================================================
+  A "Package" in java is a collection of related classes, interfaces, enums, etc., grouped together.
+    . Group related classed togethere.
+    . Two packages can have classes with same name.
+    . code reusability-we can use classed from one package in another.
+    . packages work with access modifiers like "public","protected", and deafult.
+  Types: Built-in(Predefined packages) , User-defined packages.
+    1. Built-in Packages
+      java.lang         - Basic java functionalities      -String, Math, Object
+      java.util         - Utility classes                 -Scanner, ArrayList,HashMap
+      java.io           - Input/output operations         -File, FileReader.
+      java.time         - Date and time                   -LocalDate, LocalTime
+      java.net          -Networking                       -URL, Socket.
+    2. User-defined Packages
+      A "Package" is created by using keyword "package".
+      ex:
+        javaProject
+        |____Main.java
+        |____mypack/
+             |___Student.java
+      Main.java
+        import mypack.Student;
+        class Main{
+          public static void main(String[]abc){
+            Student s= new Student();
+            s.sayHello();
+          }
+        }
+      Student.java
+        package mypack
+        class Student{
+          public void sayHello(){
+            System.out.println("Hello Student");
+          }
+        }
+      Compile & Run
+      -------------
+      cd javaProject
+      javac -d out Main.java mypack/Student.java
+      java Main
+  Access Modifiers
+  =====================================
+                                  private  public  protected   default
+  same class                          ✅      ✅      ✅        ✅
+  same package subclass               ❌      ✅      ✅        ✅
+  same package Non-subclass           ❌      ✅      ✅        ✅
+  Different package subclass          ❌      ✅      ✅        ❌
+  Differnt package Non-subclass       ❌      ✅      ❌        ❌
+7. Final keyword
+====================================================================
+  1. final variable
+    ex final int pi = 3.14
+       pi = 2.0 ❌
+       // final variable can't be changable.
+  2. final class 
+    ex: final class Calc{
+      ....
+    }
+    // this class can't be extended( it stops its inherits(subclass))
+  3. final method
+  ex: class Calc{
+    public final void show(){
+      ...
+    }
+  }
+  class AdvCalc extends Calc{
+    public void show(){} ❌
+  }
+  // final method's can't be "OVERRIDDEN"
