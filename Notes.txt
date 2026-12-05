@@ -308,3 +308,34 @@ History of java - Introduction
     public void show(){} ❌
   }
   // final method's can't be "OVERRIDDEN"
+8. Boxing and Unboxing
+====================================================================
+  . In java Every thing is object oriented(99.99%), but that 0.01% is not
+  . that 0.01 is premitive datatypes(int,float,char,...)
+  . when we work with the collections like ArrayList, Set, HashMap... they store only objects.
+  . to convert the primitive datatypes into object, the wraper class comes in.
+
+   premitive datatype       |    wraper class
+   ----------------------------------------------------------------
+              int           |    Integer
+              char          |    Character
+              byte          |    Byte
+              long          |    Long
+              float         |    Float
+              double        |    Double
+              boolean       |    Boolean
+  Example.
+  class Main{
+    public static void main(String [] abc){
+
+            int -> Integer (Boxing).
+      Integer num1 = new Integer(2);   // boxing - decrypted.
+      Integer num2 = Integer.valueOf(2); // boxing 
+      Integer num3 = 2; // auto-boxing
+
+
+            Integer -> int (un-Boxing)
+      int num4 = num2.intValue();
+      int num 5 = list.get(0); // auth-unboxing, actually ArrayList have the Wraper Integer objects.
+    }
+  }
