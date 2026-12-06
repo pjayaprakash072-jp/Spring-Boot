@@ -339,7 +339,7 @@ History of java - Introduction
       int num 5 = list.get(0); // auth-unboxing, actually ArrayList have the Wraper Integer objects.
     }
   }
-9. Abstraction
+9. Abstraction (hiding implementation details)
 ====================================================================
   -Abstraction is a OOP principle in which a class hide its internal implementation from the class
    that uses its functionality and expose only the essential operations required to interactive with it.
@@ -349,6 +349,7 @@ History of java - Introduction
       -> we can restrict the object creation for the abstract class 
                       or
       -> we can't create object for the abstract class.
+      -> suppose if a subclass of abstract class is not implemented all the methods in abstract class means its(subclass) also a abstract class.
    -------------------------------------
    -> WITHOUT "abstract"
    -------------------------------------
@@ -391,3 +392,42 @@ History of java - Introduction
     -> here the Atm is not implementation the withdarw.
     -> every child of it should implementation the withdarw.
     -> we cannot create the object for the Atm class directly.
+
+10.Interface 
+====================================================================
+  - In java Interface defines what functionalities a class must provide, a class that implement interface must provice body for its abstract methods.
+        or
+  - An interface defines set of rules that implementing classes must follow.
+  - one class can extend one class and along with implemet many interfaces.
+
+    IMP
+    class     - class          -  (extends)
+    class     - interface      -  (implements)
+    interface - interface      -  (extends)
+  By default 
+    1. all variables in interface     - public static final
+    2. all methods in interface       - public abstract
+  useage.
+    ->imagine developing a payment system, we have different payment methods like UPI, Credit card, and Wallet.
+    -> every method must provide the "pay()" functionality, so we create Payment interface and use pay() in it.,
+    -> so each payment methods must provide pay() functionality.
+
+    Interface Payment{
+      vod pay(int amt);
+    }
+    class Upi implements payment{
+      public void pay(int amt){
+        System.out.println("payment through UPI":amt);
+      }
+    }
+    class Wallet implements payment{
+      public void pay(int amt){
+        System.out.println("payment through Wallet":amt);
+      }
+    }
+    class Main{
+      public static void main(String [] abc){
+        Payment obj = new Wallet();
+        w.pay(20);
+      }
+    }
