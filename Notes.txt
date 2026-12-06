@@ -454,3 +454,8 @@ History of java - Introduction
         -> Lambda Expressions help us to write less code when implementing interfaces that have only one abstract method.
         Refer :- Lambda.java file.
 
+11. enum(enumeration)
+  - enum is a special datatype in java used to define a fixed set of named constants.
+  - enum is a special type of class whre each constaint is an instance of that class.
+  - in enum By deafult all the objects are created and managed by java(jvm).
+  Refer:Enum.java
