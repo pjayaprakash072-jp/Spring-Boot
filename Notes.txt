@@ -339,3 +339,55 @@ History of java - Introduction
       int num 5 = list.get(0); // auth-unboxing, actually ArrayList have the Wraper Integer objects.
     }
   }
+9. Abstraction
+====================================================================
+  -Abstraction is a OOP principle in which a class hide its internal implementation from the class
+   that uses its functionality and expose only the essential operations required to interactive with it.
+   -> abstract class can have 
+      1. abstract methods 
+      2. non-abstract methods.
+      -> we can restrict the object creation for the abstract class 
+                      or
+      -> we can't create object for the abstract class.
+   -------------------------------------
+   -> WITHOUT "abstract"
+   -------------------------------------
+    class Atm{
+      public void withdarw(int amt){
+        System.out.println("withdarw successfull:"+amt);
+      }
+    }
+    class Sbi{
+      public void withdarw(int amt){
+        System.out.println("Sbi withdarw successfull:"+amt);
+      }
+    }
+    public class Main{
+      public static void main(String [] abc){
+        Atm a = new Sbi();
+        a.withdarw(20);
+      }
+    }
+      -> actually Atm dies not have its own implementation of the withdarw, 
+      -> but childs like Sbi, Mahendra.... extended class have their own implementation.
+      -> we can create object directly, java allows it in inheritance.
+   ----------------------------------------
+   -> WITH "abstract"
+   ----------------------------------------
+    abstract class Atm{
+      public abstract void withdarw(int amt);
+    }
+    class Sbi{
+      public void withdarw(int amt){
+        System.out.println("Sbi withdarw successfull:"+amt);
+      }
+    }
+    public class Main{
+      public static void main(String [] abc){
+        Atm a = new Sbi();
+        a.withdarw(20);
+      }
+    }
+    -> here the Atm is not implementation the withdarw.
+    -> every child of it should implementation the withdarw.
+    -> we cannot create the object for the Atm class directly.
