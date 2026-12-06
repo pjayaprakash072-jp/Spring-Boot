@@ -348,7 +348,8 @@ History of java - Introduction
       2. non-abstract methods.
       -> we can restrict the object creation for the abstract class 
                       or
-      -> we can't create object for the abstract class.
+      -> we can't create object for the abstract class directly.
+      -> we can create object for abstract class indirecely using anonymous inner class.
       -> suppose if a subclass of abstract class is not implemented all the methods in abstract class means its(subclass) also a abstract class.
    -------------------------------------
    -> WITHOUT "abstract"
@@ -399,11 +400,7 @@ History of java - Introduction
         or
   - An interface defines set of rules that implementing classes must follow.
   - one class can extend one class and along with implemet many interfaces.
-
-    IMP
-    class     - class          -  (extends)
-    class     - interface      -  (implements)
-    interface - interface      -  (extends)
+  - we can't create object for interface directly, but we can create object for interface indirecely using anonymous inner class.
   By default 
     1. all variables in interface     - public static final
     2. all methods in interface       - public abstract
@@ -411,23 +408,49 @@ History of java - Introduction
     ->imagine developing a payment system, we have different payment methods like UPI, Credit card, and Wallet.
     -> every method must provide the "pay()" functionality, so we create Payment interface and use pay() in it.,
     -> so each payment methods must provide pay() functionality.
+  Types
+  ----------
+  1. Normal Interface.
+  2. Functiolan Interface
+    -> also known as SAM(Single Abstract Method interface), which the interface contains only 1 method.
+    -> mostly used in lambda expression.
+  3. marker Interace 
+    -> interface haveing (Nothing), no methodd, no constants.
+    -> mostly used in serialization( storing object data in disk).
+    IMP
+    class     - class          -  (extends)
+    class     - interface      -  (implements)
+    interface - interface      -  (extends)
+    
+    1. Normal Interface.
+      Interface Payment{
+        vod pay(int amt);
+      }
+      class Upi implements payment{
+        public void pay(int amt){
+          System.out.println("payment through UPI":amt);
+        }
+      }
+      class Wallet implements payment{
+        public void pay(int amt){
+          System.out.println("payment through Wallet":amt);
+        }
+      }
+      class Main{
+        public static void main(String [] abc){
+          Payment obj = new Wallet();
+          w.pay(20);
+        }
+      }
+    2. Functional Interface.
+      - functional interface is an interface that conatins only exactly one abstract method.
+      - the main aim of the functional interfaces is to achieve the lambda expressions in java.
+      lambda expressions
+      ------------------
+        -> A Lambda Expression is a feature introduced in java 8,
+          that allows us to provice the implementation of a functional interface's abstract method
+          in a short and concise way, without creating a seperate class or writing an anonymous class.
+                  or
+        -> Lambda Expressions help us to write less code when implementing interfaces that have only one abstract method.
+        Refer :- Lambda.java file.
 
-    Interface Payment{
-      vod pay(int amt);
-    }
-    class Upi implements payment{
-      public void pay(int amt){
-        System.out.println("payment through UPI":amt);
-      }
-    }
-    class Wallet implements payment{
-      public void pay(int amt){
-        System.out.println("payment through Wallet":amt);
-      }
-    }
-    class Main{
-      public static void main(String [] abc){
-        Payment obj = new Wallet();
-        w.pay(20);
-      }
-    }
