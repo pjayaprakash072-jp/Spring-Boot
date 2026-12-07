@@ -55,7 +55,7 @@ enum Status{
 public class Enum {
   public static void main(String[] args) {
     Status s = Status.PENDING;
-    s.setCode(700);                       // setting code explecitly.
+    s.setCode(700);                       // setting code for status. explecitly.
     System.out.println(s.getCode());
   }
 }

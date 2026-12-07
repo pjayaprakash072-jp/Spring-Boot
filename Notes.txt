@@ -455,7 +455,75 @@ History of java - Introduction
         Refer :- Lambda.java file.
 
 11. enum(enumeration)
+====================================================================
   - enum is a special datatype in java used to define a fixed set of named constants.
   - enum is a special type of class whre each constaint is an instance of that class.
   - in enum By deafult all the objects are created and managed by java(jvm).
   Refer:Enum.java
+12.Exception Handling (refer: java Exception.png)
+====================================================================
+      Object
+        |
+      Throwable
+        |
+        |---------------------------|
+        |                           |
+      Error                       Exception
+                                    |
+                      |-------------|--------------|
+                      |                            |
+                  Checked Exception           UnChecked Exception
+                  (Compile time)                (Run time)
+
+  . Throwable
+    -> Throwable is a parent class for all 'Errors' and 'Exceptions' in java.
+    -> when ever java encounters an Error/Exception, it creates an object representing that problem.
+  . Errors in java
+  ------------------------------------
+    1. compiletime errors: Errors that occurs when we write incorrect java syntax,
+        -> the compiler detects these errors before the program runs.
+        -> we must fix them before execution.
+        ex:
+        int age = "50";
+    2. Runtime Errors: Errors that occurs while the program is runnign.
+        -> the program compiles successfully, but an error occurs during execution.
+        ex: int a =20;
+            int b= 0;
+            int c = a/b; // ArithmeticException.
+    3. Logical erros: the program runs successfully without showing errors, 
+        -> but the output is incorrect because our login/calculation is wrong.
+        ex:
+        int a = 20;
+        int b = 20;
+        int sum = a-b; // here we are substractin instead addition
+    exampel errors:
+      1. StackOverFlowError: A method calls itself repeatedly until stack memory is exhausted.
+      2. OutOfMemoryError: JVM doesn't have enough memory to create new objects.(Delcaring arr size - 100cr elements)
+      3. NoClassDefFoundError: JVM can't find a class that was available at compiletime but it is unavailable at run time
+        ex. we have two classes Calc, Main, After cimpilation both delete only Calc.class and run code.
+    IMP: We generally don't handle Errors using normal "Exception Handling" because they represnets serious  JVM Problems.
+  . Exceptions
+  --------------------------------------
+    - Exception is and unexpected situation that occurs while a program is running and interrupts(stops) it's normal flow.
+    - ie , someting goes wrong while executing  the program 
+      ex;- ArrayIndexoutOfBounds, ArithmeticException, NullPointerException
+    -Types 
+      1. Checked Exceptions
+      2. UnChecked Exceptions.
+    1. Checked Exceptions.  refer: CheckedExcp.java
+    ----------------------
+      -These are the exceptions that java checks during compilation.We must either handle them usint "try-catch" or delcare them usin throws.
+      -like the problems that might happen due to situations "outside the programmer's direct control".
+      ex: 
+      . FileNotFoundException :- trying to open a file.
+      . IOException, SQLException, ClassNotFoundException.
+      
+    2. UnChecked Exceptions. refer: UnCheckedExcp.java
+    ------------------------
+      -These are the Exceptions that java does not force us to handle during compilation. theyt usually occur brcause of programmign mistakes.
+      - like the problems that usually happen because of "mistakes in writing or executing the program".
+      ex: 
+      . ArrayIndexoutOfBounds :- trying to access ele that not exists.
+      . ArithmeticException, NullPointerException,...
+    
+  
