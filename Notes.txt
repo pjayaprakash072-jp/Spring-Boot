@@ -514,6 +514,7 @@ History of java - Introduction
     ----------------------
       -These are the exceptions that java checks during compilation.We must either handle them usint "try-catch" or delcare them usin throws.
       -like the problems that might happen due to situations "outside the programmer's direct control".
+      -to create User Define Checked exceptions we extend "Exception" class.
       ex: 
       . FileNotFoundException :- trying to open a file.
       . IOException, SQLException, ClassNotFoundException.
@@ -522,8 +523,33 @@ History of java - Introduction
     ------------------------
       -These are the Exceptions that java does not force us to handle during compilation. theyt usually occur brcause of programmign mistakes.
       - like the problems that usually happen because of "mistakes in writing or executing the program".
+      -to create User Define Checked exceptions we extend "RuntimeException" class.
       ex: 
       . ArrayIndexoutOfBounds :- trying to access ele that not exists.
       . ArithmeticException, NullPointerException,...
+  . throw, throws and User Defined exceptions.
+    1. throw : "throw" keyword is used to manually throw an exception when a particular condition occurs.
+                -> like when we want to generate an exception ourselves.
+            ex:
+            main(){
+              int a = 20;
+              try{
+              if(a<100){
+                  throw new ArithmeticException("a value is less than 100")
+                }
+              }catch(ArithmeticException e){
+                System.out.print(
+                  "Message"+ e.getMessage() // we will get messae ie (a value is less....).
+                  + e.printStakTrace()      // prints all the stack info.
+                )
+              }
+            }
+    2. throws: "throws" keyword is used in a method declaration to tell the caller that the method may produce an exception.
+                -> like we are informing the calling methods that an exception maight occur here, so it should handle it or pass it further.
+    3. User Defined Execution:
+      - These are exceptions that we create ourselves to handle specific problems in our application that java's Built-in exceptions don't direcely represent.
+13. Taking Input
+====================================================================
+
     
   
