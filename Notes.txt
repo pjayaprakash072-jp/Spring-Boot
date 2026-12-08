@@ -393,7 +393,6 @@ History of java - Introduction
     -> here the Atm is not implementation the withdarw.
     -> every child of it should implementation the withdarw.
     -> we cannot create the object for the Atm class directly.
-
 10.Interface 
 ====================================================================
   - In java Interface defines what functionalities a class must provide, a class that implement interface must provice body for its abstract methods.
@@ -453,7 +452,6 @@ History of java - Introduction
                   or
         -> Lambda Expressions help us to write less code when implementing interfaces that have only one abstract method.
         Refer :- Lambda.java file.
-
 11. enum(enumeration)
 ====================================================================
   - enum is a special datatype in java used to define a fixed set of named constants.
@@ -548,8 +546,75 @@ History of java - Introduction
                 -> like we are informing the calling methods that an exception maight occur here, so it should handle it or pass it further.
     3. User Defined Execution:
       - These are exceptions that we create ourselves to handle specific problems in our application that java's Built-in exceptions don't direcely represent.
-13. Taking Input
+13. Threads.
 ====================================================================
-
-    
+  - A thread is a small unit of execution in a program, It allows a program to perform multiple tasks concurrently.
+    - Process         :- A program that is currently running.
+    - Thread          :- A unit of execution within a process.
+    - Multhreading    :- Executing multiple threads within one program.
+    - Concurrency     :- Multiple tasks make progress during overlaping periods. the CPU may switch between tasks.
+    - Parallelise     :- Acutally executing multiple tasks at the same time using multiple CPU cores.
+  1. Createing Threads.
+    . By extending "Thread" class.
+    . By implementing "Runnable" interface.
+    1. Extending the Thread class
+      We can create our own thread by extending the java's built-in "Thread" class and Overriding its run() method.
+      ex: class MyThread extends Thread{
+        public void run(){
+          System.out.print("Thread is running...");
+        }
+      }
+      class Main{
+        public static viod main(String []abc){
+          Tread t1 = new MyThread();
+          t1.start();
+        }
+      }
+      - t1.start():- Creates and starts new Thread of execution, JVM eventually executes the "run()" in that thread.
+      - run()     :- Contains the task to execute, Calling it directly does not create new thread. it executes like a normal method on the current thread.
+    2. Implementing the "Runnable" interface 
+      -Runnable is an interface(contains only run() method) that represents a task that can be executed by a thread.
+      -why we need interface?
+        - java doesn't support multiple inheritance of class.
+        - supposw your clas already extends another class, you cannot additionally extend the "Thread" class.
+      ex: 
+        class MyThread implements Runnable{
+          public void run(){
+            System.out.print("Thread is running...");
+          }
+        }
+        class Main{
+          public static viod main(String []abc){
+            MyThread t = new MyThread(); // Creating new task.
+            Thread t1 = new Thread(t)    // Creates a Thread Object and gives it the task.
+            t1.start();
+          }
+        }
+        IMP: implementation with Lambda expressing, Refer: ThreadRunnable.java.
+  2. Thread Life cycle : Refer Image, and ThreadLifeCycle.java.
+  ----------------------
+    - java oficially defines 6 states
+      1. NEW          :- Thread object is created but not started.
+      2. RUNNABLE     ;- Thread is ready to run or currently running.
+      3. BLOCK        :- waiting to acquire a syncronized block.
+      4. TIMED_WAITING:- waiting for a specified amount of time.
+      5. TERMINATED   : Thread has finished execution. 
+  3. Thread safety  : Refer- ThreadSafety.java
+    - we use "syncronized" to make thread safe,ie only one thread can acquire shared resources at a time.
+  4. Important thread method
+    Method                    | Purpose                                         | Example
+    ----------------------------------------------------------------------------------------------------------
+    start()                   | Starts a new thread                             | t1.start()
+    run()                     | Contains the task to execute                    | public void run()
+    sleep()                   | Pauses current thread                           | Thread.sleep(2000); ie 2sec
+    join()                    | Waits for another thread to finish              | t1.join();
+    wait()                    | Makes thread wait and releases lock             | wait();
+    notify()                  | Wakes one waiting thread                        | notify();
+    notifyAll()               | Wakes up all waitign threads                    | notifyAll();
+    currentThread()           | Gets currently executing thread                 | Thread.currentThread();
+    getName()                 | Gets thread name                                | t1.getName();
+    setName()                 | Sets thread name                                | t1.setName("worker");
+    getState()                | gets current thread states                      | t1.getState();
+    isAlive()                 | Checks wether thread is still running           | t1.isAlive();
+    interrupt()               | Interrupts a thread                             | t1.interrupt();
   
