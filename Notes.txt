@@ -618,3 +618,21 @@ History of java - Introduction
     isAlive()                 | Checks wether thread is still running           | t1.isAlive();
     interrupt()               | Interrupts a thread                             | t1.interrupt();
   
+14. Generics.
+====================================================================
+  Instead of writing  seperate code for Integer, String, Double, etc,. we write one common code and specify the data type when using it.
+    WITHOUT Generics
+    ----------------
+    ArrayList l = new ArrayList();
+    l.add(0);
+    l.add("jaya");
+    Integer num = (Integer) l.get(0); // we need the type casting, because we don't know what type of data stored in list.
+    WITH Generics
+    ------------------
+    ArrayList<Integer> l =new ArrayList<>();
+    l.add(0);
+    l.add(1);
+    Integer num = l.get(0); //Type safet.No unnecessary type casting.
+  1. Generic class, method, variable and Bounded types - Refer: Generics.java
+
+

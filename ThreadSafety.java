@@ -1,5 +1,5 @@
+// Example for Multi Threading and Thread safety.
 class Order{
-
   private boolean orderPlaced = false;              // shared variable for both customer, and kitchen
 
   
