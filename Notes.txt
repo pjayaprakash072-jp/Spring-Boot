@@ -1,4 +1,4 @@
-History of java - Introduction
+-History of java - Introduction
   1. 1991: Java was started as a project called "Green Project" at "Sun Microsystems"
   2. Founder: Java was developed by a team led by "James Gosling".
   3. Original Name: Java was initially named "Oak"
@@ -402,7 +402,8 @@ History of java - Introduction
   - we can't create object for interface directly, but we can create object for interface indirecely using anonymous inner class.
   By default 
     1. all variables in interface     - public static final
-    2. all methods in interface       - public abstract
+    2. all methods in interface       - public abstract 
+  -Interface allows methods with body(implementation) using java 8 and 9 features. Refer: InterfaceBody.java
   useage.
     ->imagine developing a payment system, we have different payment methods like UPI, Credit card, and Wallet.
     -> every method must provide the "pay()" functionality, so we create Payment interface and use pay() in it.,
@@ -634,5 +635,30 @@ History of java - Introduction
     l.add(1);
     Integer num = l.get(0); //Type safet.No unnecessary type casting.
   1. Generic class, method, variable and Bounded types - Refer: Generics.java
+15. Collection API(Framework).
+====================================================================
+  The java collection Framework provides different interfaces and classes to store, access, modify, and manipulate data.
+                                      Iterable(I)
+                                          |
+                                      Collection(I)
+        |---------------------------------|--------------------------------|
+      List (I)                        Queue (I)                           Set(I)
+        |                               |                                  |
+        |--ArrayList (c)                |--Priority Queue (c)              |--HashSet(c)
+        |--LinkedList (c)               |--Dequeue (I)                     |--LinkedHashSet(c)
+        |--Vector   (c)                       |--LinkedList (c)                   |--SortedSet(I)
+            |--Stack (c)                      |--ArrayDequeue (c)                 |--TreeSet(c)
 
-
+                                          Map
+                                           |
+                                           |--HashMap (c)
+                                           |--LinkedHashMap(c)
+                                           |--HashTable(c)
+                                           |--Sortedmap(I)
+                                                  |--TreeMap(c)
+  1. Iterable <Interfact>     Refer: IteratorInterface.java
+    - Iterable is the root interface for the collection hierarchy.
+    - it allows us to traverse elements one by one.
+    - IMP methods
+      1. iterator()           - Returns an iterator to traverse elements.
+      2. forEach()            - Perfomrs an operations on each element.
