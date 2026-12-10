@@ -682,7 +682,7 @@
     iterator()                    - Returns an iterator                 l.iterator();
     toArray()                     - Converts collection into ana array  l.toArray();
     
-    2.1 List <Interface>
+    2.1 List <Interface>          Refer: ListInterface.java
       - A List is used when we want to store elements in an ordere manner.
       - Maintains order, duplicates allowed, index-based access.
       - allows null in common implementation such as ArrayList and LinkedList.
@@ -703,7 +703,7 @@
       lastIndexOf(ele)                - Returns last occurance index.
       subList(from, to)               - Returns a view of a portion of the list.
       listIterator()                  - Returns a bidirectional iterator.
-    2.2 Set <Interface>
+    2.2 Set <Interface>               Refer: SetInterface.java
       - A Set is used to store unique elements.
       - Does not allow duplicate eles, Does not support index-based access, Ordering depends on implementation.
       Importnat implementations
@@ -717,3 +717,35 @@
       contains()                      - Checks an ele exists.
       size()                          - Returns size
       clear()                         - Removes all elements.
+    2.3 Queue <Interface>             Refer: QueueInterface.java
+      - Queue generally follows the FIFO (First In First Out) principle.
+      Important implementations
+        1. LinkedList
+        2. PriorityQueue
+        3. ArrayDequeue
+      IMP methods
+      Method                            Descrioption
+      add()                           - Inserts and ele: throws exception if insertion fails.
+      offer()                         - Insertion an ele; return false if insertion fails.
+      remove()                        - Removes and returns the head: throws exceptio if empty.
+      poll()                          - Removes and return the head; returns null if empty.
+      element()                       - Retrieves the head; throws exception if empty.
+      peek()                          - Retrieves the head; reutrns null if empty.
+
+      2.3.1 Dequeue <Interface>       Refer: DequeueInterface.java
+        - Dequeue means Double Ended Queue. 
+        - we can use Dequeue as Stack also. 
+        Important implementations
+          1. ArrayDequeue, LinkedList
+        IMP Common methods
+        Method                            Descrioption
+        addFirst()                      - Inserts ele at begining.
+        addLast()                       - Inserts ele at end.
+        offerFirst()                    - Offers element at the beginning.
+        offerLast()                     - Offers ele at the end.
+        removeFirst()                   - Removes first ele.
+        removeLast()                    - Removes last ele.
+        pollFirst()                     - Removes first ele: return null if empty.
+        pollLast()                      - Removes last ele : return null if empty.
+        peekFirst()                     - Retrieves first element.
+        peekLast()                      - Retrieves last element.
