@@ -662,3 +662,23 @@
     - IMP methods
       1. iterator()           - Returns an iterator to traverse elements.
       2. forEach()            - Perfomrs an operations on each element.
+  2. Collection <Interface>
+    - Collection is the parent interface of List, Set and Queue.
+    - it provides common properties for adding, removing, searching, and managing elements.
+    Common Collection methods
+    Method                        Descrioption                          Example
+    add()                         - Adds an element                     l.add(10);
+    addAll()                      - Adds another collection's elements  l.addAll(list);
+    remove()                      - Removes an element.                 l.remove(10);
+    removeAll()                   - Removes all matching elements
+                                    from another collection.            l.reomveAll(list);
+    retainAll()                   - Keeps only common elements.         l.retainAll(list);
+    contains()                    - Checks whether an element exists    l.contains(10);
+    containsAll()                 - Checks whether all elements exists. l.containsAll(list);
+    size()                        - Returns the number of elements.     l.size();
+    isEmpty()                     - checks whether the collection is
+                                    isEmpty                             l.isEmpty();
+    clear()                       - Removes all elements.               l.clear();
+    iterator()                    - Returns an iterator                 l.iterator();
+    toArray()                     - Converts collection into ana array  l.toArray();
+    
