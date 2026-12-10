@@ -682,3 +682,24 @@
     iterator()                    - Returns an iterator                 l.iterator();
     toArray()                     - Converts collection into ana array  l.toArray();
     
+    2.1 List <Interface>
+      - A List is used when we want to store elements in an ordere manner.
+      - Maintains order, duplicates allowed, index-based access.
+      - allows null in common implementation such as ArrayList and LinkedList.
+      Important implementations 
+        1. ArrayList      :- uses a Dynamic array internally. Fast random access using indexes.
+        2. LinkedList     :- Uses a DDl(doubly linked list) internally. supports insertion and deletion at both ends efficiently.
+        3. Vector         :- Dynamic Array implementation with syncronized methods.
+          3.1 Stack       :- legacy LIFO implementation, Extends Vector.
+      Imp common methods.
+      Method                          Descrioption
+      add(ind, ele)                   - Inserts element at a particular index.
+      get(ind)                        - Retrieves elemtnt at an index.
+      set(ind, ele)                   - Updates an element.
+      remove(ind)                     - Removes element at an index.
+      removeFirst(),21+               - Removes element at an index 0.
+      removeLast(),21+                - Removes element at an last index.
+      indexOf(ele)                    - Returns first occurance index.
+      lastIndexOf(ele)                - Returns last occurance index.
+      subList(from, to)               - Returns a view of a portion of the list.
+      listIterator()                  - Returns a bidirectional iterator.
