@@ -703,3 +703,17 @@
       lastIndexOf(ele)                - Returns last occurance index.
       subList(from, to)               - Returns a view of a portion of the list.
       listIterator()                  - Returns a bidirectional iterator.
+    2.2 Set <Interface>
+      - A Set is used to store unique elements.
+      - Does not allow duplicate eles, Does not support index-based access, Ordering depends on implementation.
+      Importnat implementations
+        1. HashSet          :- Used hashing. no insertion order maintains.
+        2. LinkedHashSet    :- Maintains insertion order using a linked strucure.
+        3. TreeSet          :- Stores elements in sorted order using a tree structure.
+      IMP common methods.
+      Method                           Descrioption
+      add()                           - Adds an ele if it not already present.
+      remove()                        - Removes an ele.
+      contains()                      - Checks an ele exists.
+      size()                          - Returns size
+      clear()                         - Removes all elements.
