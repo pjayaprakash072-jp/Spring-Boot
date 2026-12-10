@@ -749,3 +749,36 @@
         pollLast()                      - Removes last ele : return null if empty.
         peekFirst()                     - Retrieves first element.
         peekLast()                      - Retrieves last element.
+
+  3. Map <Interface>
+    - A map stores elements in the form of key-value pairs.
+    - Each key must be unique, values can by duplicated, A key maps to one value, Ordering depends on the implementation
+    Important implementation
+      1. HashMap            :- Stores key-value pair usign hashing. Don't have order.
+      2. LinkedHashMap      :- Maintains insertion order by default.
+      3. HashTable          :- Legacy syncronized Map implementation. Does not allow null keys or values.
+      4. TreeMap            :- Stores entries sorted by keys. implements NavigableMap.
+    IMP common methods
+    methods                                 Descrioption
+    put(k,v)                          - Inserts or updates a key-value pair.
+    get(k)                            - Returns value using a key.
+    getOrDefault(k,defaultVal)        - Returns value or a default value.
+    putIfAbsent(k,v)                  - Inserts only if key is absent or mapped to null.
+    remove(k)                         - Removes an entry using its key.
+    containskey(k)                    - Checks whether key exists.
+    containsValue(v)                  - Checks whether value exists.
+    keySet()                          - Returns all keys as Set.
+    values()                          - Returns all values as a Collection.
+    entrySet()                        - Returns all key-value entries.
+    size()                            - Returns number of entries.
+    isEmpty()                         - Checks whether Map is empty.
+    clear()                           - Removes all entries.
+    replace()                         - Replaces an existing value.
+    putAll()                          - Copies entries from another Map.
+    - Simple way of creating map of multiple k-value - Refer: MapInterface.java
+      1. Map.of(k,v,k,v)        - creates immutable map(up to 10 pairs,can't put null)
+      2. Map.ofEntries(         - creates immutable map(multiple pairs)
+        Map.entry(k,v),
+        Map.entry(k,v)
+        .....
+      )
