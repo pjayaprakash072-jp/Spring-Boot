@@ -782,3 +782,22 @@
         Map.entry(k,v)
         .....
       )
+  4. Collections <Class> - Refer: CollectionsClass.java
+    - The Collections class is a UTILITY class in java that porvides ready-make "static" methods,
+    to perform operations on collection objects like ArrayList, LinkedList, Vector, etc.
+    IMP common methods
+    Method                        Purpose
+    Collections.sort(l)             - Sorts ascending
+    Collections.sort(l,c)           - Sorts with out own cmparator. Refer: ComparatorInterface.java
+    Collections.reverse(l)          - Reverse order
+    Collections.max(l)              - Largest element.
+    Collections.min(l)              - Smallest element.
+    collections.swap(l,i,j)         - Swaps two indexes.
+    Collections.fill(l,x)           - Replaces all elements.
+    Collections.copy(d,s)           - Copies sourse into desination.
+    Collections.binarySearch(l,x)   - Searches sotred list.
+    Collections.shuffle(l)          - Randomly rearranges.
+    Collections.frequency(l,x)      - Counts occurrances.
+
+
+  
