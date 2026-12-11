@@ -788,7 +788,7 @@
     IMP common methods
     Method                        Purpose
     Collections.sort(l)             - Sorts ascending
-    Collections.sort(l,c)           - Sorts with out own cmparator. Refer: ComparatorInterface.java
+    Collections.sort(l,c)           - Sorts with out own cmparator.   -Refer: ComparatorInterface.java
     Collections.reverse(l)          - Reverse order
     Collections.max(l)              - Largest element.
     Collections.min(l)              - Smallest element.
@@ -799,5 +799,31 @@
     Collections.shuffle(l)          - Randomly rearranges.
     Collections.frequency(l,x)      - Counts occurrances.
 
-
-  
+15. Stream API                      Refer: StreamAPI.java
+  - the Stream API is used to process collections of data in simple and readable way.
+    it allows us to filter, sort , transform, and collect data without writing lengty loops.
+  - we can use a Stream only once.
+  IMP common methods
+  Method                              Descrioption
+  ===================Intermediate==============================
+  filter()                            - Selects elemtnts              Refer: StreamFilter.java
+  map()                               - Transforms elements           Refer: StreamMap.java
+  mapToInt()                          - Converts to IntStream
+  mapToLong()                         - Converts to LongStream
+  mapToDouble()                       - Converts to DoubleStream
+  flatMap()                           - nested collections -> single collection.
+  sorted()                            - Sort elements
+  distinct()                          - Remove duplicates
+  limit()                             - Take first N elements
+  skip()                              - Skip first N elements
+  peek()                              - Inspect elements
+  ======================end=======================================
+  collect()                           - Collect into List/Set/Map
+  reduce()                            - Combine into one value
+  forEach()                           - Process each element
+  count()                             - count elements
+  min()/max()                         - Find Smallest/ Largest
+  findFirst()                         - Get first element
+  anyMatch()                          - Check at least one
+  allMatch()                          - Check all
+  noneMatch()                         - Check none

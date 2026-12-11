@@ -1,6 +1,7 @@
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.function.Consumer;
 
 public class IteratorInterface {
   public static void main(String[] args) {
@@ -21,10 +22,27 @@ public class IteratorInterface {
 
     // using forEach
     l.forEach(x-> System.out.println(x));
-/*
-    l.forEach((x)->{
-      System.out.println(x*2);
-    });
- */
+
+
+    /*
+
+    Consumer<Integer> consumer = new Consumer<Integer>() {
+
+      @Override
+      public void accept(Integer arg0) {
+        System.out.println(arg0);
+      }
+    };
+    
+    // or
+    Consumer<Integer> consumer = (Integer arg0) -> {
+        System.out.println(arg0);
+      };
+      // or
+      Consumer<Integer> consumer = (Integer arg0) -> System.out.println(arg0);
+      // or
+      Consumer<Integer> consumer = arg0 -> System.out.println(arg0);
+    l.forEach( consumer);
+    */
   }
 }
