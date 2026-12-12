@@ -864,4 +864,24 @@
   2. sealed Interface
     - A sealed Interface is an interface that specifies exactly which class or interfaces are allowed to inplment or extend it.
     - a subInteface must be sealed/ non-sealed.
-
+19. record class
+  - A record class is a special type of class in java used to store data.
+  - java automatically generates the constructor, getter methods, equals(), hashCode(), and toString() methods.
+  Ex: Refer RecordClass.java
+    - record Student(String name, int age){};
+      - Record class  :- Mainly used for storing and transfering data with less code, and Can't be extended.
+      - Record fields :- automatically "private final"
+      - Record objects:- immutable, if we want to change we need to create new obj.
+      - we can add methods and constructors
+        ex: record Student(String name, int ag){
+          void display(){
+            System.out.print(name+ " "+ age);
+          }
+        }
+  -> Mainly used while accepting the data from the frontend.
+  -> and we can use it in spring boot controller:
+    @PostMapping("/student")
+    public Student addStudetn(@RequestBody Studetn student){
+      return student;
+    }
+    -> spring automatically covert incoming JSON into a record object.
