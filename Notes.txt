@@ -841,3 +841,11 @@
   orElseThrow()                       - Throws exception if empty.
   map()                               - transforms the value
   filter()                            - Filters the value based on condition.
+17. Method References         Refer: MethodReff.java , StreamAPI.java
+  - A Method Reference is a shorter way of writing a lambda Expression when the lambda simply calls an existing method.
+  - it uses "::" operator, Ex:- ClassName::methodName.
+  Types:                                    - syntax                  Example.
+    1. static method                        - className::staticMethod   - Math::abs
+    2. Instance method on an object         - object::method            - System.out::print 
+    3. Instance method of an arbiary object - ClassName::method         - String::toUppercase
+    4. Constructor reference                - ClassName::new            - ArrayList::new
