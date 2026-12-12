@@ -827,3 +827,17 @@
   anyMatch()                          - Check at least one
   allMatch()                          - Check all
   noneMatch()                         - Check none
+16. Optional class
+  - Optional is a class in java used to handle values that may or may not be present.
+  it helps reduce "NullPointerException" by making the absence of a value explicit.
+  Imp common methods          Refer: OptionalClass.java
+  Method                              Descrioption
+  of()                                - Creates Optiolnal with non-null value
+  ofNullable()                        - Allows null
+  empty()                             - Creates empty Optional
+  isPresent()                         - Checks value availability
+  ifPresent()                         - Executes action if presents.
+  orElse()                            - Provides default value.
+  orElseThrow()                       - Throws exception if empty.
+  map()                               - transforms the value
+  filter()                            - Filters the value based on condition.
