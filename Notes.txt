@@ -849,3 +849,19 @@
     2. Instance method on an object         - object::method            - System.out::print 
     3. Instance method of an arbiary object - ClassName::method         - String::toUppercase
     4. Constructor reference                - ClassName::new            - ArrayList::new
+18. Sealed classes && Interfaces.     Refer: Sealed.java
+  1. Sealed class 
+    - A Sealed class is a class that allows us to specify exactly which classec can inherit( extend) it.
+      ex: sealed class Vehicle permits Car, Bike{...}
+          final class Car extends Vehicle{...}
+        - sealed        - Restricts which classes can inherit "Vehicle".
+        - permits       - Specifies which classes are allwed to inherit it.
+        - Car,Bike      - Only this classes are allowed to extend the "Vehicle"
+    - Every permitted subclass must choose one of the these three options:
+      1. final          - Cannot be inherited further
+      2. sealed         - Can be inherited only by permitted classes.
+      3. non-sealed     - Removes the inheritance restricton.
+  2. sealed Interface
+    - A sealed Interface is an interface that specifies exactly which class or interfaces are allowed to inplment or extend it.
+    - a subInteface must be sealed/ non-sealed.
+
