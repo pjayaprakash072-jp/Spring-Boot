@@ -1,0 +1,26 @@
+Maven
+=========================
+1. History
+  - Apache Maven was created by "Jason van zyl".
+  - it was introduced in 2004 as a project management and build automation tool.
+  - it was developed under the "Apache Software Foundation (ASF)".
+  - Maven was created to simplify java porject building and dependency management.
+  - it replaced many manual build process used in java porject.
+2. About Maven
+  - Maven is a build automation and project management tool mainly used for java projects.
+  - it helps developers compile, test, package, and deploy applications.
+  - it automaticlly downloads and manages required libraries( dependencies).
+  - it follows a standard project directory struecture.
+  - it uses an XML file called "pom.xml"(Project Object Model) to configure projects.
+  - it uses repositories to store and download dependencies.
+  commonly sed Maven commands.
+    1. mvn compiler         - Compiles java code            - compile
+    2. mvn test             - Runs test cases               - compiler + test 
+    3. mvn package          - Creates jar/war file          - compiler + test + package(generate .jar/.war)
+    4. mvn clean            - Deletes previous build files  
+    5. mvn install          - installs the package into local repository.
+3. Build porocess 
+
+  |Source |     compile     | Byte Code |      Test     | Unit test  |     package    |  jar/war |    deploy      | live |
+  |Code   |     ------->    |           |    ------>    |            |    -------->   |          |    ------>     |      |
+
