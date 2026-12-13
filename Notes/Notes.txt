@@ -9,16 +9,18 @@ Maven
 2. About Maven
   - Maven is a build automation and project management tool mainly used for java projects.
   - it helps developers compile, test, package, and deploy applications.
-  - it automaticlly downloads and manages required libraries( dependencies).
-  - it follows a standard project directory struecture.
+  - it automatically downloads and manages required libraries( dependencies).
+  - it follows a standard project directory structure.
   - it uses an XML file called "pom.xml"(Project Object Model) to configure projects.
   - it uses repositories to store and download dependencies.
   commonly sed Maven commands.
-    1. mvn compiler         - Compiles java code            - compile
+    1. mvn compile          - Compiles java code            - compile
     2. mvn test             - Runs test cases               - compiler + test 
     3. mvn package          - Creates jar/war file          - compiler + test + package(generate .jar/.war)
     4. mvn clean            - Deletes previous build files  
     5. mvn install          - installs the package into local repository.
+    6. mvn validate         - Validates project configuration
+    7. mvn verify           - Runs verification checks.
 3. Build porocess 
 
   |Source |     compile     | Byte Code |      Test     | Unit test  |     package    |  jar/war |    deploy      | live |
@@ -34,7 +36,7 @@ Maven
     - archetypeVersion        :- template version
     - interactiveMode         :- Don't ask interactive questions(in middle of createing porject, just cerate one).
     - -D                      :- Define a system property.
-  struecture
+  structure
   ---------
   Email_Service
   |
@@ -77,4 +79,111 @@ Maven
     4. src/main/resources   :- Contains configuration files and other resources.
     5. src/test/java        :- Contains test java classes
     6. src/test/resources   :- Contains resources required for testing.
-    7. target/              :- stores generated build output.
+    7. target/              :- stores generated build output, Contains the ".class" files.
+5. pom.xml 
+  - Project Object Model.
+  - it is the main configuration file of a Maven project. It tells Maven:
+    - Project name and version
+    - Which dependencies are required
+    - Which java version to use.
+    - Which plugins to execute.
+    - How to build the project(JAR/WAR) 
+    1. Structure
+      <?xml version="1.0" encoding="UTF-8"?>
+      <project>                                                   
+        <modelVersion>4.0.0</modelVersion>
+
+        <groupId>com.foodStack</groupId>
+        <artifactId>Email_Service</artifactId>
+        <version>1.0-SNAPSHOT</version>
+
+        <properties>  
+
+          <maven.compiler.source>17</maven.compiler.source>
+          <maven.compiler.target>17</maven.compiler.target>
+          <project.build.sourceEncoding>UTI-8</project.build.sourceEncoding>
+
+        </properties>
+
+
+        <dependencies>
+
+          <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+          </dependency>
+
+        </dependencies>
+
+
+        <build>
+
+          <plugins>
+          </plugins>
+
+        </build>
+
+      </project>
+    Explanation
+    1. XML Declaration
+      <?xml version="1.0" encoding="UTF-8"?>
+      - specifies the XML version
+      - UTF-8 specifies the character encoding, like while storing the xml it converts each char into 1-4 byte(each byte of 8 bits) according to char syze.
+
+    2. <project>...</project>
+      - Root element of the Maven POM file.
+      - All other Maven configurations are written inside it.
+
+    3. <modelVersion>4.0.0</modelVersion>
+      - specifies the POM model version
+      - 4.0.0 is the standard Maven POM model version
+
+    4. Project Coordinates
+      - groupId, artifactId, version.
+      - also called the Maven Coordinates
+
+    5. <properties>....</properties>  
+      - maven.compiler.source         :- Java language source version
+      - maven.compiler.target         :- Target java bytecode version 
+      - project.build.sourceEncoding  :- Source file encoding
+      - Defining own properties.  
+        - Define
+          <properties> 
+            <java.version>17</java.version>
+          </properties>
+        - usage
+          <version>${java.version}</version>
+    6. Dependencies
+      - Defines external libraries required by your project.
+      - Maven downloads these libraries automatically.
+      Example Dependencies
+        1. Spring Web       :- REST applications
+        2. Spring Data JPA  :- Databse operations
+        .... Many more, search in https://mvnrepository.com/
+    7. Build
+      <build>
+        <plugins>
+          // plugins
+        </plugins>
+      </build>
+      - Defines how Maven builds you project.
+      - we can configure java compiler, JAR/WAR packaging, Spring Boot application executin....
+    8. plugins
+      - plugins provide additional functionality to Mave.
+      - Apart of maven Automatically we can configure the process.
+6. Maven goals
+    - Maven Goals  are used to perform various states of the project build lifecycle.
+    syntas : mvn <goal>
+    1. clean          - mvn clean
+      -> Deletes the target directory to remove previously compiled files.
+    2. compile        - mvn compile
+      -> Compiles the source code of the project.
+      -> Converts ".java" files into ".class" files.
+      -> Generates "target" directory to sotre the compiled ".class" files.
+    3. test           - mvn test
+      -> Executes the project unit test cases.
+      -> test = compile + test.
+    4. package        - mvn package , mvn clead package(delete previous and make new target directory)
+      -> packages teh project into jar/war file
+      -> package = compile + test + package
+
