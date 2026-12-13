@@ -23,4 +23,58 @@ Maven
 
   |Source |     compile     | Byte Code |      Test     | Unit test  |     package    |  jar/war |    deploy      | live |
   |Code   |     ------->    |           |    ------>    |            |    -------->   |          |    ------>     |      |
+  
+4. Create your first project.
+  - mvn archetype:generate -DgroupId=com.foodStack -DartifactId=Email_Service -DarchetypeArtifactId=maven-archetype-quickstart -DarchetypeVersion=1.5 -DinteractiveMode=false
+  Explanation
+    - archetype:generate      :- Generate a new Maven project from a template.
+    - groupId                 :- Organization / package identity.
+    - artifactId              :- Project name
+    - archetypeArtifactId     :- project template
+    - archetypeVersion        :- template version
+    - interactiveMode         :- Don't ask interactive questions(in middle of createing porject, just cerate one).
+    - -D                      :- Define a system property.
+  struecture
+  ---------
+  Email_Service
+  |
+  |__.mvn/
+  |   |__wrapper/
+  |       |__maven-wrapper.jar
+  |       |__maven-wrapper.properties
+  |
+  |__pom.xml
+  |
+  |__src/
+  |   |__main/
+  |   |    |__java/
+  |   |    |    |__com/
+  |   |    |        |__foodStack/
+  |   |    |            |__App.java 
+  |   |    |
+  |   |    |__resources/
+  |   |       |__application.properties 
+  |   |           
+  |   |             
+  |   |__test/
+  |       |__java/
+  |       |    |__com/
+  |       |        |__foodStack/
+  |       |            |__AppTest.java
+  |       |
+  |       |__resources/
+  |
+  |
+  |__target/
+      |__class/
+      |__test-classes
+      |__Email_Service-1.0-SNAPSHOT.jar
 
+  Explanation.
+    1. .mvn                 :- Maven Wrapper configuration, with this we can execute java project wihtout downloadin the maven manually.
+    2. pom.xm.              :- Main maven project configuration.
+    3. src/main/java        :- Contains application java source code.
+    4. src/main/resources   :- Contains configuration files and other resources.
+    5. src/test/java        :- Contains test java classes
+    6. src/test/resources   :- Contains resources required for testing.
+    7. target/              :- stores generated build output.
