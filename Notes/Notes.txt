@@ -14,13 +14,13 @@ Maven
   - it uses an XML file called "pom.xml"(Project Object Model) to configure projects.
   - it uses repositories to store and download dependencies.
   commonly sed Maven commands.
-    1. mvn compile          - Compiles java code            - compile
-    2. mvn test             - Runs test cases               - compiler + test 
-    3. mvn package          - Creates jar/war file          - compiler + test + package(generate .jar/.war)
-    4. mvn clean            - Deletes previous build files  
-    5. mvn install          - installs the package into local repository.
-    6. mvn validate         - Validates project configuration
-    7. mvn verify           - Runs verification checks.
+    1. mvn compile Compiles java code   compile
+    2. mvn test    Runs test cases      compiler + test 
+    3. mvn package Creates jar/war file compiler + test + package(generate .jar/.war)
+    4. mvn clean   Deletes previous build files  
+    5. mvn install installs the package into local repository.
+    6. mvn validateValidates project configuration
+    7. mvn verify  Runs verification checks.
 3. Build porocess 
 
   |Source |     compile     | Byte Code |      Test     | Unit test  |     package    |  jar/war |    deploy      | live |
@@ -146,12 +146,10 @@ Maven
       - maven.compiler.source         :- Java language source version
       - maven.compiler.target         :- Target java bytecode version 
       - project.build.sourceEncoding  :- Source file encoding
-      - Defining own properties.  
-        - Define
+      - Defining own properties.  Define
           <properties> 
             <java.version>17</java.version>
-          </properties>
-        - usage
+          </properties>usage
           <version>${java.version}</version>
     6. Dependencies
       - Defines external libraries required by your project.
@@ -174,16 +172,58 @@ Maven
 6. Maven goals
     - Maven Goals  are used to perform various states of the project build lifecycle.
     syntas : mvn <goal>
-    1. clean          - mvn clean
+    1. clean mvn clean
       -> Deletes the target directory to remove previously compiled files.
-    2. compile        - mvn compile
+    2. compilmvn compile
       -> Compiles the source code of the project.
       -> Converts ".java" files into ".class" files.
       -> Generates "target" directory to sotre the compiled ".class" files.
-    3. test           - mvn test
+    3. test  mvn test
       -> Executes the project unit test cases.
       -> test = compile + test.
-    4. package        - mvn package , mvn clead package(delete previous and make new target directory)
+    4. packagmvn package , mvn clead package(delete previous and make new target directory)
       -> packages teh project into jar/war file
       -> package = compile + test + package
+7. Maven dependencies
+  - Maven dependencies are external Java libraries or packages that your project needs to work properly.
+  - Instead of writing everything yourselr, you can use libraries developed by other developers.
+  1. All maven dependencies are defined inside the "pom.xml" file.
+  2. Dependency Structure.
+    <dependency>
+      <groupId>org.springframework.boot</groupId>                 // Identifies the Organization or group that provides the library.
+      <artifactId>spring-boot-starter-web</artifactId>            // Name of the library.
+      <version>3.5.0</version>                                    // Version of the library.
+      <scope>compile</scope>                                      // Defines when the dependency is required.
+    </dependency>
+  3. Commonly used Maven dependencies.
+    1. Backend development
+      - Spring Boot starter Web           :- Used to create REST APIs and web applications using Spring MVC and embedded server.
+      - Spring Boot Starter Validation    :- Validates user input such as email, password, name and other fields.
+      - Spring Boot Starter Date JPA      :- Helps java applications communicate with relational databases usin JPA and Hibernate.
+      - Spring Boot starter Security      :- Provides authentication, authorization and security features.
+    2. Database Dependencies
+      - mysql-connector-j                 :- Connects java applications to MYSQL
+      - postgresql                        :- Connects java applications to PostgreSQL.
+      - mongodb                           :- MongoDB java driver for database operations.
+      - spring-boot-starter-data-mongodb  :- integrates Spring Boot with mongoDB.
+      - spring-boot-starter-data-redis    :- integrates spring Boot with Redis.
+    3. Email dependencies
+      - spring-boot-starter-mail          :- Sends emails using SMTP.
+      - spring-boot-starter-thymeleaf     :- Creates HtML email templates using Thymeleaf.
+      - spring-boot-starter-Validation    :- Validates email requests.
+    4. Development and Testign dependencies
+      - Lombook                           :- Reduces boilerplate java code.
+      - JUnit                             :- Writes and executes unit tests.
+      - Mockito                           :- Creates mock objects for testing.
+      - Spring Boot Starter Test          :- Provides common testing libraries.
+      - Spring Boot Starter Actuator      :- Provides application health and monitoring endpoints.
+  4. Installation 
+    - open pom.xml 
+    - add dependency under <dependency></dependency>
+    - run: mvn compile 
+      - maven used the local repository in laptop if present (c:/Users/User_name/.m2/repository)
+         or downloads from central repo(cloud: https://mvnrepository.com/ ).
+    UNINSTALLIN 
+    - remove the dependency from pom.xml 
+    - run: mvn clean compile.
 
