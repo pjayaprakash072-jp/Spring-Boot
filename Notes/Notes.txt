@@ -25,7 +25,6 @@ Maven
 
   |Source |     compile     | Byte Code |      Test     | Unit test  |     package    |  jar/war |    deploy      | live |
   |Code   |     ------->    |           |    ------>    |            |    -------->   |          |    ------>     |      |
-  
 4. Create your first project.
   - mvn archetype:generate -DgroupId=com.foodStack -DartifactId=Email_Service -DarchetypeArtifactId=maven-archetype-quickstart -DarchetypeVersion=1.5 -DinteractiveMode=false
   Explanation
@@ -226,4 +225,34 @@ Maven
     UNINSTALLIN 
     - remove the dependency from pom.xml 
     - run: mvn clean compile.
-
+8. Maven Build lifecycle
+  - lifecycle is predefined sequence of phases that Maven executes to perform a particular task.
+  - Maven has 3 main build lifecycles
+  1. Default
+    - the Defaule Lifecycle is responsible for building and deploying java application.
+    - Phases              Purpose
+    --------------------------------------------------
+      validate            - Checks whether the project is correct and all necessary information is available.
+      compile             - Compiles java source files into .class files.
+      test                - Runs unit tests.
+      package             - Create JAR/WAR file.
+      verify              - Checks whether the package meets quality requirements.
+      install             - installls the generated package into local Maven repository(.m2).
+      deploy              - Uploads the package to remote Maven repository.'
+    Imp: if any pahse is executed all the previous phases automatically exectuted.
+      ex: mvn package -> executes all previous phases(validate, compile, test, package).
+  2. Clean Lifecycle.
+    - the clean lifecycle is responsible for cleaning previously generate build files.
+    - Phases                Purpose
+    ------------------------------------------------
+      pre-clean             - Performs tasks before cleaning.
+      clean                 - Deletes the previous build output(ususlly target/)
+      post-clean            - Performs tasks after cleaning.
+  3. Site Lifecycle
+    - the site Lifecycle is used to generate project documentation and repots.
+    - Phases                 Purpose
+    -----------------------------------------------
+      pre-site              - Performs tasks before generating the site.
+      site                  - Generates project documentation(target/site).
+      post-site             - Performs tasks after generating the site.
+      site-deploy           - Publishes generated documentation to website/server.
