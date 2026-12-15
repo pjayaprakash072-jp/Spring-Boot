@@ -26,7 +26,7 @@ Maven
   |Source |     compile     | Byte Code |      Test     | Unit test  |     package    |  jar/war |    deploy      | live |
   |Code   |     ------->    |           |    ------>    |            |    -------->   |          |    ------>     |      |
 4. Create your first project.
-  - mvn archetype:generate -DgroupId=com.foodStack -DartifactId=Email_Service -DarchetypeArtifactId=maven-archetype-quickstart -DarchetypeVersion=1.5 -DinteractiveMode=false
+  - mvn archetype:generate "-DgroupId=com.foodStack" "-DartifactId=Email_Service" "-DarchetypeArtifactId=maven-archetype-quickstart" "-DarchetypeVersion=1.5" "-DinteractiveMode=false"
   Explanation
     - archetype:generate      :- Generate a new Maven project from a template.
     - groupId                 :- Organization / package identity.
