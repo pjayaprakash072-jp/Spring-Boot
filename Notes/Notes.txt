@@ -256,3 +256,98 @@ Maven
       site                  - Generates project documentation(target/site).
       post-site             - Performs tasks after generating the site.
       site-deploy           - Publishes generated documentation to website/server.
+9. JUnit5
+  - JUnit 5 is a java testing framework used to test whether out java code is working correctly or not.
+  - it helps developers to write, execute,  and verify unit tests.
+  Example
+    suppose developer written method to add two numbers;
+      public int add(int a, int b) {
+        return a+b;
+      }
+      expect: add(2,3) = 5;
+    - instead of manually running application and checking the output every time, you can write test cases using JUnit5.
+      @Test
+      void testAddtition(){
+        int result = add(2,3);
+        int expect = 5;
+        assertEquals(expect, result);
+      }
+    - JUnit automatically checks  whether the acutal result matches the expected result.
+10. JDBC
+  - JDBC(Java Database Connectivity) is a Java APi that allows applications to communicate with Relational dattabases(SQL dbs) like MySQL, PostgreSQL, Oracle.
+  - JDBC acts as a common commnication interface between java applications and databases.
+  1. Java provices COMMON pre-defined interfaces, classes to perform db operatinos that is called JDBC API.
+    - Some imp JDBC interfaces are:
+    JDBC interface              Purpose
+    -------------------------------------------------
+    Connection                  - Extablishes a database Connection
+    Statement                   - Executes SQL queries
+    PreparedStatement           - Executes parameterized SQL queries
+    ResultSet                   - Stores retrieved query results.
+    Deiver                      - Represents as database driver.
+    - this interfaces are provided by 'JAVA' throght "java.sql" package.
+    - Who implements these interfaces.
+        - Database companies implement the JDBC interfaces and provide their respective JDBC drivers.
+        ex
+        Database              JDBC driver
+        MySQL                 - mysql Connector/j 
+        PostgreSQL            - PostgreSQL JDBC Deiver 
+        Oracle                - Oracle JDBC Deiver
+    
+
+                  Java Application 
+                        |
+                    JDBC   API
+                        |
+                Database-specific JDBC Driver 
+  2. Steps to add a JDBC driver in java application. 
+    1. Create maven project
+      JDBCProject/
+      |
+      |-- src/
+      |   |__ main/
+      |       |__ java/
+      |           |__ Main.java
+      |
+      |__ pom.xml 
+    2. Add the MySQL JDBC driver
+      - in "pom.xml" under <dependencies> add mysql driver
+      - <dependency>
+        <groupId>com.mysql</groupId>
+        <artifactId>mysql</artifactId>
+        <version>9.5.0</version>
+      </dependency>
+      - mavn automatically downloads the required JAR file and adds it to projects classpath.
+    3. Import JDBC package
+      - import java.sql.*;        - this gives access to JDBC interafaces like Connection, Statement, and ResultSet....
+    4. Establish a Connection
+
+      String url = "jdbc:mysql://localhost:3306/studentdb";
+      String username = "root";
+      String password = "password"
+      Connection con = DriverManger.getConnection( url, username, password);
+      here,
+      - jdbc      :- JDBC protocol
+      - mysql     :- Database type
+      - localhost :- Databse server address
+      - 3306      :- mysql defalt port
+      - studentdb :- Db name.
+    5. Execute a query
+
+      Statement stmt = con.createStatement();
+
+      ResultSet rs = stmt.executeQuery(
+        "SELECT * FROM students"
+      )
+    6. Process the result
+      while(res.next()){
+        System.out.println(rs.getInt("id"));
+        System.out.println(rs.getString("name"));
+      }
+    7. Close the resources
+
+      rs.close();
+      stmt.close();
+      con.close();
+  3. Usage of PostgreSQL instead of MySQL
+    - just replace the depnedeny(msql) in pom.xml, and in url part repalce mysql with postgresql
