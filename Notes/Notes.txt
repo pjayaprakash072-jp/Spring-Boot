@@ -351,3 +351,4 @@ Maven
       con.close();
   3. Usage of PostgreSQL instead of MySQL
     - just replace the depnedeny(msql) in pom.xml, and in url part repalce mysql with postgresql
+  4. JDBC Statements - Refer JdbcStatements.java
