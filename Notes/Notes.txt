@@ -352,3 +352,122 @@ Maven
   3. Usage of PostgreSQL instead of MySQL
     - just replace the depnedeny(msql) in pom.xml, and in url part repalce mysql with postgresql
   4. JDBC Statements - Refer JdbcStatements.java
+  5. JDBC PreparedStatements  - learn wiht important methods.
+11. Spring framework
+  1. Inversion of Control.
+    - Instead of creating and managing objecty by ourself manually using "new", we give that responsibility to the spring framework.
+    - spring implements the principle(IOC) using its IoC container.
+    Normally:
+      FoodService service = new FoodService();
+    with Spring
+    @Component
+    class FoodService{
+
+    }
+    spring creates and manages the object for us.
+  2. Sprin Bean & Bean lifecycle.
+    - A Spring Bean is simply any Java object that is created, configured, and managed by the Spring Framework's container (ApplicationContext) instead of by you manually using the new keyword.
+    ex:
+      import org.springframework.stereotype.Component;
+      @Component
+      class FoodService{
+        void getFood(){
+          System.out.print("Getting food...");
+        }
+      }
+    - "FoodService" is an normal java class.
+    - @Component tell Spring that this class should be managed as bean.
+    - Spring creates an object of FoodService.
+    - that object is called a "Spring Bean".
+
+    1. Getting spring Bean.
+      - we can retrieve from the Spring container.
+      code: 
+          ApplicationContext context = new AnnotationConfigApplicationContext(AppConfig.class);
+          FoodService service = context.getBean(FoodService.class);
+          service.getFood();
+      - ApplicationContext is the Spring container.
+      IMP: Not every java object is Spring Bean. Only objects registered and manged by the spring container are spring Beans.
+     2. Spring Bean Lifecycle.    Refer:- BeanLifeCycle.java
+      - Bean lifecycle means the different stages a Spring Bean goes through, from its creation until its destruction.
+      - spring creates a bean, injects its dependencies, initializes it, uses it, and finally destroys it when the container shuts down.
+      Steps:
+        1. Instantiation: Spring creates the bean object.
+        2. Dependency Injection the required dependencies.
+        3. Initialization : Spring perfoms initialization tasks before the bean is ready to use.
+        4. Bean Ready to use: The bean is available for the application.
+        5. Destruction: When the container shuts down, Spring perfoms cleanup and destroys the bean.
+  3. Dependency Injection.
+    - Dependency
+      one service depends on another service like 
+        1. FoodController needs FoodService.
+        2. FooService needs foodRepository.
+      These are called dependencies.
+    - Dependency Injection
+      - Instead of a class creating its own dependent objects, those dpendencies are provided (injected) form outside.
+      1. Without DI 
+        class FoodService{
+          void getFood(){ ... }
+        }
+        class FoodController{
+          FoodService service = new FoodService();
+          void getFood(){
+            service.getFood();
+          }
+        }
+        - here, FoodController creates FoodService itself.
+      2. With DI 
+        . create FoodService
+          @Component
+          class FoodService{
+            void getFood(){ ... }
+          }
+        . Inject FoodService into FoodController
+          @Component
+          class FoodController{
+            private final FoodService service;
+            //Constructor Injection
+            public FoodController( FoodService service){
+              this.service = service.
+            }
+            void getFood(){ 
+              service.getFood();
+            }
+          }
+        - Here, 
+          . @Component registers both classes as Spring Beans.
+          . Spring Created both objects.
+          . Spring sees that FoodController needs FoodService
+          . spring automatically provides the FoodService bean through the Constructor.
+        - We dont't use "new FoodService()". 
+      3. Types of dependency injections.
+        1. Constructor Injection
+          @Component
+          class FoodController{
+            FoodService service;
+            @Autowired
+            FoodController(FoodService service){
+              this.service  = service
+            }
+          }
+        2. Setter Injection
+          @Component
+          class FoodController{
+            FoodService service;
+            @Autowired
+            public void setService(FoodService service){
+              this.service  = service
+            }
+          }
+        3. Field Injection
+          @Component
+          class FoodController{
+            @Autowired
+            FoodService service;
+          }
+        - @Autowired tells Spring to automatically find the required bean and inject it into another bean.
+
+
+
+
+        
