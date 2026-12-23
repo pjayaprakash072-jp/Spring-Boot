@@ -489,7 +489,12 @@ Maven
         <bean id="dev" class="com.springIoc.Dev"></bean>
       </beans>
       - class specifying for which class spring should create bean.
-      - id is used to get bean instead of class name like, context.getBean("dev") 
+      - id is used to get bean instead of class name like, context.getBean("dev")
+      - if we get bean by id, it will return Object we have to type case it like Dev obj = (Dev) context.getBean("deb");
+      - if we get bean by class, we don't have to type case it , Dev obj = context.getBean(Dev.class);
+
+
+      For More about xml file (Refference) :  Spring IoC XML Configuration Explanation.pdf
 
 
 
