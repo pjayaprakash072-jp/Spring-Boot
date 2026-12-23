@@ -353,7 +353,7 @@ Maven
     - just replace the depnedeny(msql) in pom.xml, and in url part repalce mysql with postgresql
   4. JDBC Statements - Refer JdbcStatements.java
   5. JDBC PreparedStatements  - learn wiht important methods.
-11. Spring framework
+11. Spring Ioc - (@Annotation - Based), Illustrations, BeanLifeCycle, DI(Dependency Injection) IN spring-boot.
   1. Inversion of Control.
     - Instead of creating and managing objecty by ourself manually using "new", we give that responsibility to the spring framework.
     - spring implements the principle(IOC) using its IoC container.
@@ -466,7 +466,30 @@ Maven
             FoodService service;
           }
         - @Autowired tells Spring to automatically find the required bean and inject it into another bean.
-
+12. Spring Ioc - (XML -Based).
+  - we have implemented the ioc using spring-boot(Ioc configuration done by spring-boot) previously 
+  - here we implement the IOC using the Spring + IOC configuration,ie we write the configuration(how spring should create and manage the beans.);
+  - there are 3 ways to configure the Spring Ioc conatiner.(XML, Annotation, java based)
+  - previously we have see the spring Ioc(usign the Annotation based ie using @Compinent, @Autowired......)
+  Steps( XML - based Spring Ioc configuration).
+    1. Initialize default Maven project
+      - mvn archetype:generate "-DgroupId=com.springIoc" "-DartifactId=spring-ioc" "-DarchetypeArtifactId=maven-archetype-quickstart" "-DarchetypeVersion=1.5" "-DinteractiveMode=false"
+    2. add Spring dependency
+      <dependency>
+          <groupId>org.springframework</groupId>
+          <artifactId>spring-context</artifactId>
+          <version>7.1.1</version>
+      </dependency>
+      - now we can use the Spring-Ioc container(ApplicationContext) in our application.
+    3. create IOc container(with xml configuration);
+      ApplicationContext context = new ClassPathXmlApplicationContext("jp-spring-beans.xml);
+    4. jp-spring-beans.xml
+      - xml configuration is one way to tell Spring which object it shold create and how those objects depend on each other.
+      <beans>
+        <bean id="dev" class="com.springIoc.Dev"></bean>
+      </beans>
+      - class specifying for which class spring should create bean.
+      - id is used to get bean instead of class name like, context.getBean("dev") 
 
 
 
